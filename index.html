@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Marco Zero Concursos</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8B3A3E;--red-d:#5A2327;--gold:#C6A15B;--gold-l:#EBD59B;--bg:#FAF7F6;--card:#fff;--ink:#241416;--mut:#76605F;--line:#E9DCDA;--ok:#1E7F4F;--bad:#B3261E;--acc:#8B3A3E;--side:#6E2D31}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#160C0E;--card:#221316;--ink:#F6ECEC;--mut:#BFA5A5;--line:#3D252A;--acc:#E5A3A0;--ok:#58C78E;--bad:#FF8A80;--side:#3F191C}}
+:root[data-theme=dark]{--bg:#160C0E;--card:#221316;--ink:#F6ECEC;--mut:#BFA5A5;--line:#3D252A;--acc:#E5A3A0;--ok:#58C78E;--bad:#FF8A80;--side:#3F191C}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Source Sans 3',system-ui,sans-serif}
+h1,h2,h3,.num{font-family:Archivo,system-ui,sans-serif;font-stretch:115%;margin:0;line-height:1.15}h1{font-size:1.7rem;font-weight:850}h2{font-size:1.1rem;font-weight:750;margin-bottom:12px}h3{font-size:1rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+aside{position:fixed;inset:0 auto 0 0;width:236px;background:var(--side);color:#fff;display:flex;flex-direction:column;overflow:auto;border-right:3px solid var(--gold)}
+.brand{display:flex;gap:10px;align-items:center;padding:18px 16px}.brand b{display:block;font:800 1.05rem Archivo;font-stretch:115%}.brand span{color:var(--gold-l);font-size:.85rem}
+nav a{display:block;padding:9px 18px;color:#F5E3E1;text-decoration:none;font-weight:600;border-left:4px solid transparent}nav a:hover{background:#ffffff14}nav a[aria-current]{border-color:var(--gold);color:var(--gold-l);background:#00000030}
+main{margin-left:236px;padding:28px;max-width:1180px}
+@media(max-width:820px){aside{width:88px;border-right-width:2px}.brand{justify-content:center;padding:12px 4px}.brand div{display:none}nav a{padding:11px 4px;font-size:.78rem;text-align:center;line-height:1.2;overflow-wrap:anywhere;border-left-width:3px}main{margin-left:88px;padding:14px 10px 30px}.head h1{font-size:1.35rem}.card{padding:12px}.stats{gap:8px}.num{font-size:1.45rem}.heat{gap:2px}table{font-size:.82rem}#toast{bottom:14px}}
+</style><style>
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}.head p{margin:4px 0 0;color:var(--mut)}
+.grid{display:grid;gap:14px;margin-bottom:14px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}.num{font-size:1.8rem;font-weight:850;color:var(--acc)}.mut{color:var(--mut)}
+.route{background:linear-gradient(120deg,var(--red),var(--red-d));color:#fff;border-radius:14px;padding:22px;margin-bottom:14px;border-bottom:4px solid var(--gold)}.route svg{width:100%;height:auto;margin-top:8px}
+button,.btn{font:700 .95rem 'Source Sans 3';border-radius:7px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-block}
+.pri{background:var(--red);color:#fff;border-color:var(--red)}.gold{background:var(--gold);color:#2b1a00;border-color:var(--gold)}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select,input{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink);max-width:100%}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
+.opt{display:flex;gap:10px;width:100%;text-align:left;border-color:var(--line);color:var(--ink);font-weight:400;margin-top:8px}.opt b{color:var(--acc)}.opt.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}.opt.ok{border-color:var(--ok);background:#1E7F4F1f;opacity:1}.opt.bad{border-color:var(--bad);background:#B3261E1f;opacity:1}
+.bar{height:9px;background:var(--line);border-radius:5px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:var(--acc);border-radius:5px}
+.list>div{padding:10px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.list>div:first-child{border:0}
+.tag{font-size:.82rem;font-weight:700;border:1px solid var(--gold);border-radius:20px;padding:1px 9px;white-space:nowrap}
+.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}.heat i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.flip{min-height:200px;width:100%;font-size:1.25rem;text-align:center;border:2px solid var(--gold);color:var(--ink);background:var(--card)}
+.timer{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+#toast{position:fixed;right:14px;bottom:72px;background:var(--red-d);color:#fff;border:1px solid var(--gold);padding:10px 14px;border-radius:8px;display:none;z-index:9}
+</style>
+<style>.login{max-width:380px;margin:8vh auto;padding:0 16px}.login input,form input,form select,form textarea{width:100%;font:inherit}textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:8px}body.fora aside{display:none}body.fora main{margin:0 auto}</style>
+</head>
+<body class="fora">
+<aside><div class="brand">
+    <svg width="46" height="46" viewBox="0 0 48 48" aria-label="Logo MZ"><circle cx="24" cy="24" r="22" fill="#5A2327" stroke="#C6A15B" stroke-width="2.5"/><path d="M24 2l3 7h-6zM24 46l-3-7h6zM2 24l7-3v6zM46 24l-7 3v-6z" fill="#C6A15B"/><text x="24" y="30" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="16" fill="#EBD59B">MZ</text></svg>
+    <div><b>Marco Zero</b><span>Concursos</span></div>
+  </div>
+  <nav id="nav"></nav></aside>
+<main id="app"><p>Carregando...</p></main>
+<div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://xahjjwmtjohtdoygyxhd.supabase.co';
+const SUPABASE_KEY='sb_publishable_YhRU7Byk1ApuaU5XM3kT4g_IBgb-Ekb'; // chave pública
+
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',3500)};
+const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+const dia=(d=new Date())=>new Date(d).toLocaleDateString('sv');
+const br=d=>d?d.split('-').reverse().join('/'):'a definir';
+const reais=v=>v==null?'a definir':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const head=(t,p,x='')=>`<div class="head"><div><h1>${t}</h1><p>${p}</p></div>${x}</div>`;
+let user=null,D={},F={m:'',s:'todas',id:null,sel:null,done:false},A={aba:'q',ed:null};
+
+// ---------- banco ----------
+async function ok(p){const {data,error}=await p;if(error){toast('Erro: '+error.message);throw error}return data}
+async function tudo(tabela,cols='*',ordem='id'){let r=[];for(let i=0;;i+=1000){let q=db.from(tabela).select(cols);for(const o of ordem.split(','))q=q.order(o);const d=await ok(q.range(i,i+999));r=r.concat(d);if(d.length<1000)return r}}
+async function carregar(){
+const [perfil,disc,q,conc,resp,notas,pdfs]=await Promise.all([ok(db.from('perfis').select('*').eq('id',user.id).maybeSingle()),tudo('disciplinas'),tudo('questoes'),tudo('concursos'),tudo('respostas'),tudo('anotacoes','*','questao_id'),tudo('pdfs')]);
+D={perfil:perfil||{nome:'Estudante',meta_diaria:20,admin:false},disc,q,conc,resp,notas,pdfs,links:{}};
+if(pdfs.length){const l=await ok(db.storage.from('pdfs').createSignedUrls(pdfs.map(p=>p.caminho),3600));l.forEach(x=>D.links[x.path]=x.signedUrl)}}
+
+// ---------- cálculos ----------
+const nomeDisc=id=>D.disc.find(d=>d.id===id)?.nome||'';
+const nota=id=>D.notas.find(n=>n.questao_id===id)||{questao_id:id,texto:'',favorita:false};
+const pct=a=>a.length?Math.round(a.filter(x=>x.acertou).length/a.length*100):0;
+const porDisc=id=>{const ids=new Set(D.q.filter(q=>q.disciplina_id===id).map(q=>q.id));return D.resp.filter(r=>ids.has(r.questao_id))};
+const erradas=()=>{const u={};D.resp.forEach(r=>u[r.questao_id]=r.acertou);return D.q.filter(q=>u[q.id]===false)};
+function sequencia(){const s=new Set(D.resp.map(r=>dia(r.respondida_em)));const d=new Date();if(!s.has(dia(d)))d.setDate(d.getDate()-1);let n=0;while(s.has(dia(d))){n++;d.setDate(d.getDate()-1)}return n}
+const stats=()=>`<div class="stats">${[['Questões resolvidas',D.resp.length],['Aproveitamento',pct(D.resp)+'%'],['Dias seguidos',sequencia()],['Hoje / meta',D.resp.filter(r=>dia(r.respondida_em)===dia()).length+' / '+D.perfil.meta_diaria]].map(a=>`<div class="card"><div class="num">${a[1]}</div><div class="mut">${a[0]}</div></div>`).join('')}</div>`;
+const barras=()=>D.disc.map(d=>{const a=porDisc(d.id);return`<div class="row between"><span>${esc(d.nome)}</span><b>${a.length?pct(a)+'%':'sem dados'}</b></div><div class="bar"><i style="width:${pct(a)}%"></i></div>`}).join('');
+const filtradas=()=>{const err=new Set(erradas().map(q=>q.id)),feitas=new Set(D.resp.map(r=>r.questao_id));return D.q.filter(q=>(!F.m||q.disciplina_id===+F.m)&&(F.s==='todas'||(F.s==='erros'&&err.has(q.id))||(F.s==='fav'&&nota(q.id).favorita)||(F.s==='novas'&&(!feitas.has(q.id)||q.id===F.id))))};
+
+// ---------- telas ----------
+const V={
+painel:()=>{const alvo=D.conc.find(c=>c.id===D.perfil.concurso_alvo);const dias=alvo?.data_prova?Math.max(0,Math.ceil((new Date(alvo.data_prova)-new Date(dia()))/864e5)):null;
+return`<section class="route"><h1>Olá, ${esc(D.perfil.nome)}.</h1><p>${alvo?esc(alvo.cargo+', '+alvo.orgao)+(dias!=null?`. Faltam ${dias} dias.`:''):'Escolha um concurso alvo no catálogo.'}</p><a class="btn gold" href="#questoes">Resolver questões</a></section>${stats()}<div class="grid"><div class="card"><h2>Por disciplina</h2>${barras()}</div><div class="card"><h2>Para revisar</h2><p>${erradas().length} questões que você errou.</p><button class="pri" data-a="erros">Treinar meus erros</button></div></div>`},
+questoes:()=>{const l=filtradas();const q=l.find(x=>x.id===F.id)||l[0];F.id=q?.id??null;
+const filtros=`<div class="row" style="margin-bottom:14px"><select data-f="m" aria-label="Disciplina"><option value="">Todas as disciplinas</option>${D.disc.map(d=>`<option value="${d.id}" ${+F.m===d.id?'selected':''}>${esc(d.nome)}</option>`).join('')}</select><select data-f="s" aria-label="Situação">${[['todas','Todas'],['novas','Não resolvidas'],['erros','Meus erros'],['fav','Favoritas']].map(o=>`<option value="${o[0]}" ${F.s===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>`;
+if(!q)return head('Questões','0 no filtro')+filtros+'<div class="card">Nenhuma questão com esse filtro.</div>';
+const n=nota(q.id);
+return head('Questões',l.length+' no filtro')+filtros+`<div class="card"><div class="row between"><span class="tag">${esc(nomeDisc(q.disciplina_id))}: ${esc(q.topico)}</span><button data-a="fav">${n.favorita?'★ Favorita':'☆ Favoritar'}</button></div>${q.banca?`<p class="mut">${esc(q.banca)} ${esc(q.ano)}</p>`:''}<p><b>${esc(q.enunciado)}</b></p>${q.alternativas.map((o,i)=>`<button class="opt ${F.done?(i===q.correta?'ok':i===F.sel?'bad':''):i===F.sel?'sel':''}" data-a="sel" data-i="${i}" ${F.done?'disabled':''}><b>${'ABCDE'[i]}</b><span>${esc(o)}</span></button>`).join('')}${F.done?`<p><b>${F.sel===q.correta?'Você acertou.':'Você errou. Correta: '+'ABCDE'[q.correta]+'.'}</b> ${esc(q.explicacao)}</p>`:''}<div class="row" style="margin-top:14px"><button class="pri" data-a="resp" ${F.done||F.sel===null?'disabled':''}>Responder</button><button data-a="prox">Próxima</button></div><details style="margin-top:12px"><summary>Minhas anotações</summary><textarea id="anot" rows="3" style="width:100%">${esc(n.texto)}</textarea><button data-a="anot">Salvar anotação</button></details></div>`},
+pdfs:()=>head('PDFs','Materiais de estudo por disciplina.')+(D.pdfs.length?`<div class="grid">${D.disc.filter(d=>D.pdfs.some(p=>p.disciplina_id===d.id)).map(d=>`<div class="card"><h2>${esc(d.nome)}</h2><div class="list">${D.pdfs.filter(p=>p.disciplina_id===d.id).map(p=>`<div><span>${esc(p.titulo)}</span><a class="btn" target="_blank" rel="noopener" href="${esc(D.links[p.caminho])}">Abrir</a></div>`).join('')}</div></div>`).join('')}</div>`:'<div class="card">Ainda não há PDFs. Envie o primeiro pelo Admin.</div>'),
+desempenho:()=>{const dias=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);const a=D.resp.filter(r=>dia(r.respondida_em)===dia(d));return[dia(d),a]}).filter(x=>x[1].length);
+return head('Desempenho','Seus resultados reais.')+stats()+`<div class="grid"><div class="card"><h2>Últimos 14 dias</h2>${dias.length?dias.map(([d,a])=>`<div class="row between"><span>${br(d)} (${a.length} questões)</span><b>${pct(a)}%</b></div><div class="bar"><i style="width:${pct(a)}%"></i></div>`).join(''):'<p class="mut">Responda questões para ver sua evolução.</p>'}</div><div class="card"><h2>Por disciplina</h2>${barras()}</div></div>`},
+concursos:()=>head('Concursos','Catálogo.')+`<div class="grid">${D.conc.map(c=>`<div class="card"><span class="tag">${esc(c.situacao)}</span> ${c.exemplo?'<span class="tag">Fictício</span>':''}<h2 style="margin-top:8px">${esc(c.cargo)}</h2><p>${esc(c.orgao)}<br>${esc(c.escolaridade)}, ${esc(c.vagas)} vagas<br><b>${reais(c.salario)}</b>, prova: ${br(c.data_prova)}<br>${esc(c.area)}, ${esc(c.uf)}</p><button class="${D.perfil.concurso_alvo===c.id?'gold':'pri'}" data-a="alvo" data-i="${c.id}">${D.perfil.concurso_alvo===c.id?'✔ Meu alvo':'Definir como alvo'}</button></div>`).join('')}</div>`,
+perfil:()=>head('Meu perfil',esc(user.email))+`<div class="card"><p><label>Nome<br><input id="nome" maxlength="40" value="${esc(D.perfil.nome)}"></label></p><p><label>Meta diária<br><input id="meta" type="number" min="1" max="500" value="${D.perfil.meta_diaria}"></label></p><div class="row"><button class="pri" data-a="perfil">Salvar</button><button data-a="sair">Sair</button></div></div>`,
+admin:()=>{if(!D.perfil.admin)return head('Admin','Acesso restrito ao administrador.');
+const e=A.ed, T={q:'questoes',conc:'concursos',pdf:'pdfs'}[A.aba], x=e!=null?D[{q:'q',conc:'conc',pdf:'pdfs'}[A.aba]].find(r=>r.id===e):null;
+const inp=(n,r,v='',tipo='text',req=true)=>`<p><label>${r}<br><input name="${n}" type="${tipo}" value="${esc(v)}" ${req?'required':''}></label></p>`;
+const discSel=v=>`<p><label>Disciplina<br><select name="disc">${D.disc.map(d=>`<option value="${d.id}" ${v===d.id?'selected':''}>${esc(d.nome)}</option>`).join('')}</select></label></p>`;
+let f='',titulo=()=>'';
+if(A.aba==='q'){const o=x?.alternativas||[];f=discSel(x?.disciplina_id)+inp('nova','Ou crie uma disciplina nova','','text',false)+inp('topico','Tópico',x?.topico)+`<p><label>Enunciado<br><textarea name="enunciado" rows="4" required>${esc(x?.enunciado)}</textarea></label></p>`+[0,1,2,3,4].map(i=>inp('o'+i,'Alternativa '+'ABCDE'[i]+(i===4?' (opcional)':''),o[i],'text',i<4)).join('')+`<p><label>Correta<br><select name="correta">${[0,1,2,3,4].map(i=>`<option value="${i}" ${x?.correta===i?'selected':''}>${'ABCDE'[i]}</option>`).join('')}</select></label></p>`+inp('explicacao','Explicação',x?.explicacao,'text',false)+inp('banca','Banca',x?.banca,'text',false)+inp('ano','Ano',x?.ano,'number',false);titulo=r=>r.enunciado}
+if(A.aba==='conc'){f=inp('orgao','Órgão',x?.orgao)+inp('cargo','Cargo',x?.cargo)+inp('escolaridade','Escolaridade',x?.escolaridade)+inp('vagas','Vagas',x?.vagas,'number',false)+inp('salario','Remuneração',x?.salario,'number',false)+inp('data_prova','Data da prova',x?.data_prova,'date',false)+inp('situacao','Situação',x?.situacao)+inp('area','Área',x?.area)+inp('uf','Estado',x?.uf)+inp('fonte_url','Link do edital',x?.fonte_url,'url',false);titulo=r=>r.cargo+', '+r.orgao}
+if(A.aba==='pdf'){f=discSel(x?.disciplina_id)+inp('titulo','Título',x?.titulo)+(x?'':'<p><label>Arquivo PDF<br><input name="arquivo" type="file" accept="application/pdf" required></label></p>');titulo=r=>r.titulo}
+const lista=D[{q:'q',conc:'conc',pdf:'pdfs'}[A.aba]].slice().reverse();
+return head('Admin','As alterações valem para todos os alunos.')+`<div class="row" style="margin-bottom:14px">${[['q','Questões'],['pdf','PDFs'],['conc','Concursos']].map(a=>`<button class="${A.aba===a[0]?'pri':''}" data-a="aba" data-i="${a[0]}">${a[1]}</button>`).join('')}</div><div class="grid"><form class="card" id="adm" data-t="${T}"><h2>${x?'Editar':'Cadastrar'}</h2>${f}<div class="row"><button class="pri">Salvar</button>${x?'<button type="button" data-a="cancel">Cancelar</button>':''}</div></form><div class="card"><h2>${lista.length} cadastrados</h2><div class="list">${lista.map(r=>`<div><span>${esc(titulo(r))}</span><span class="row"><button data-a="ed" data-i="${r.id}">Editar</button><button data-a="del" data-i="${r.id}">Excluir</button></span></div>`).join('')}</div></div></div>`}};
+
+const NAV={painel:'Painel',questoes:'Questões',pdfs:'PDFs',desempenho:'Desempenho',concursos:'Concursos',perfil:'Meu perfil',admin:'Admin'};
+function render(){document.body.classList.toggle('fora',!user);
+if(!user){app.innerHTML=`<div class="login"><h1>Marco Zero Concursos</h1><form id="login" class="card" style="margin-top:14px"><p><label>E-mail<br><input name="email" type="email" autocomplete="username" required></label></p><p><label>Senha<br><input name="password" type="password" autocomplete="current-password" required></label></p><button class="pri">Entrar</button></form></div>`;return}
+const h=location.hash.slice(1),p=NAV[h]?h:'painel';
+$('#nav').innerHTML=Object.keys(NAV).filter(k=>k!=='admin'||D.perfil.admin).map(k=>`<a href="#${k}" ${k===p?'aria-current="page"':''}>${NAV[k]}</a>`).join('');app.innerHTML=V[p]()}
+
+// ---------- ações ----------
+const limpa=()=>{F.sel=null;F.done=false};
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,i=b.dataset.i,q=D.q?.find(x=>x.id===F.id);
+try{
+if(a==='sel')F.sel=+i;
+if(a==='resp'){b.disabled=true;const r=await ok(db.from('respostas').insert({questao_id:q.id,marcada:F.sel}).select().single());D.resp.push(r);F.done=true}
+if(a==='prox'){const l=filtradas(),n=l.findIndex(x=>x.id===F.id);F.id=l[(n+1)%l.length]?.id;limpa()}
+if(a==='fav'||a==='anot'){const n={...nota(q.id),usuario_id:user.id};if(a==='fav')n.favorita=!n.favorita;else n.texto=$('#anot').value;await ok(db.from('anotacoes').upsert(n,{onConflict:'usuario_id,questao_id'}));D.notas=D.notas.filter(x=>x.questao_id!==q.id).concat(n);if(a==='anot'){toast('Anotação salva');return}}
+if(a==='erros'){F={m:'',s:'erros',id:null,sel:null,done:false};location.hash='questoes';return}
+if(a==='alvo'){await ok(db.from('perfis').update({concurso_alvo:+i}).eq('id',user.id));D.perfil.concurso_alvo=+i}
+if(a==='perfil'){const v={nome:$('#nome').value.trim()||'Estudante',meta_diaria:Math.min(500,Math.max(1,+$('#meta').value||20))};await ok(db.from('perfis').update(v).eq('id',user.id));Object.assign(D.perfil,v);toast('Perfil salvo')}
+if(a==='sair'){await db.auth.signOut();user=null;D={}}
+if(a==='aba')A={aba:i,ed:null};
+if(a==='ed'){A.ed=+i;render();scrollTo(0,0);return}
+if(a==='cancel')A.ed=null;
+if(a==='del'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar';return}
+const t=$('#adm').dataset.t;if(t==='pdfs'){const p=D.pdfs.find(x=>x.id===+i);await ok(db.storage.from('pdfs').remove([p.caminho]))}
+await ok(db.from(t).delete().eq('id',+i));A.ed=null;await carregar();toast('Excluído')}
+const y=scrollY;render();scrollTo(0,y)}catch(e){console.error(e);b.disabled=false}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.f){F[t.dataset.f]=t.value;F.id=null;limpa();render()}});
+document.addEventListener('submit',async ev=>{ev.preventDefault();const form=ev.target,fd=new FormData(form),btn=form.querySelector('button');btn.disabled=true;
+try{
+if(form.id==='login'){const {data,error}=await db.auth.signInWithPassword({email:fd.get('email').trim(),password:fd.get('password')});if(error){toast('Não foi possível entrar: confira e-mail e senha');return}await entrar(data.user);return}
+const t=form.dataset.t,v={};fd.forEach((x,k)=>v[k]=typeof x==='string'?x.trim():x);
+let row;
+if(t==='questoes'){let disc=+v.disc;if(v.nova){disc=D.disc.find(d=>d.nome.toLowerCase()===v.nova.toLowerCase())?.id??(await ok(db.from('disciplinas').insert({nome:v.nova}).select().single())).id}
+const alt=[v.o0,v.o1,v.o2,v.o3,v.o4].filter(Boolean);if(+v.correta>=alt.length){toast('A alternativa correta está vazia');return}
+row={disciplina_id:disc,topico:v.topico,enunciado:v.enunciado,alternativas:alt,correta:+v.correta,explicacao:v.explicacao||null,banca:v.banca||null,ano:v.ano?+v.ano:null}}
+if(t==='concursos'){row={...v,vagas:v.vagas?+v.vagas:null,salario:v.salario?+v.salario:null,data_prova:v.data_prova||null,fonte_url:v.fonte_url||null}}
+if(t==='pdfs'){row={disciplina_id:+v.disc,titulo:v.titulo};if(A.ed==null){const f=v.arquivo;if(f.type!=='application/pdf'){toast('Escolha um arquivo PDF');return}row.caminho=crypto.randomUUID()+'.pdf';await ok(db.storage.from('pdfs').upload(row.caminho,f,{contentType:'application/pdf'}))}}
+await ok(A.ed==null?db.from(t).insert(row):db.from(t).update(row).eq('id',A.ed));A.ed=null;await carregar();render();scrollTo(0,0);toast('Salvo')
+}catch(e){console.error(e)}finally{btn.disabled=false}});
+addEventListener('hashchange',()=>{if(user){limpa();render();scrollTo(0,0)}});
+async function entrar(u){user=u;try{await carregar();render()}catch(e){user=null;render();toast('Erro ao carregar: '+e.message)}}
+(async()=>{if(!db){app.textContent='Sem conexão. Recarregue a página.';return}const {data}=await db.auth.getSession();if(data.session)await entrar(data.session.user);else render()})();
+</script>
+</body></html>
