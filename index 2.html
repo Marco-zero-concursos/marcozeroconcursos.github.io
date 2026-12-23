@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Marco Zero Concursos | Sua aprovação começa no ponto certo.</title>
+<meta name="theme-color" content="#35151b"><meta name="description" content="Sua aprovação começa no ponto certo. Organize seus estudos, resolva questões e acompanhe seu desempenho."><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--red:#a52d3b;--red-dark:#35151b;--red-mid:#55212a;--gold:#c99a3d;--gold-soft:#f8efdc;--bg:#faf7f5;--card:#fff;--ink:#2b2022;--mut:#817477;--line:#eee4e2;--ok:#237a52;--bad:#b3261e;--side:#35151b;--acc:#a52d3b;--shadow:0 10px 30px rgba(53,21,27,.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 'DM Sans',system-ui,sans-serif}h1,h2,h3,.num{font-family:Manrope,'DM Sans',sans-serif;letter-spacing:-.035em;margin:0;line-height:1.2}h1{font-size:1.85rem;font-weight:800}h2{font-size:1.08rem;font-weight:800;margin-bottom:12px}h3{font-size:1rem;font-weight:750}p{color:var(--mut)}
+aside{position:fixed;inset:0 auto 0 0;width:254px;background:linear-gradient(180deg,#35151b,#4a2028);color:#fff;display:flex;flex-direction:column;overflow:auto;border:0;border-right:1px solid #70404a;z-index:5;padding-bottom:18px}.brand{display:flex;gap:12px;align-items:center;padding:23px 18px 25px}.brand svg{width:46px;height:46px;flex:0 0 46px}.brand b{display:block;font:800 1.08rem Manrope,sans-serif;letter-spacing:-.03em;color:#fff}.brand span{display:block;color:#dfc39a;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;margin-top:2px}
+nav{display:grid;gap:5px;padding:4px 13px}nav:before{content:'AMBIENTE DE ESTUDOS';font-size:9px;font-weight:800;letter-spacing:1.6px;color:#caa9a1;padding:8px 11px}nav a{display:flex;align-items:center;gap:10px;padding:11px 13px;color:#e4d6d5;text-decoration:none;font-size:.88rem;font-weight:650;border-radius:9px;border-left:0;transition:.18s}nav a:before{content:'›';font-size:1.1rem;color:#c99a3d;width:12px}nav a:hover,nav a[aria-current]{background:#5a2b32;color:#fff}nav a[aria-current]{box-shadow:inset 3px 0 var(--gold)}
+main#app{margin-left:254px;width:calc(100% - 254px);max-width:none;min-height:100vh;padding:34px clamp(20px,3.5vw,48px) 60px}.head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:22px}.head h1{font-size:1.8rem}.head p{margin:6px 0 0;color:var(--mut);font-size:.9rem}
+.grid{display:grid;gap:16px;margin-bottom:16px;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr))}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:19px;min-width:0;box-shadow:0 3px 12px rgba(53,21,27,.025)}.num{font-size:1.8rem;font-weight:850;color:var(--red);letter-spacing:-.05em}.mut{color:var(--mut)}
+.route{background:linear-gradient(115deg,#401923,#792d37);color:#fff;border-radius:16px;padding:23px;margin-bottom:17px;border:0;border-bottom:4px solid var(--gold);box-shadow:var(--shadow)}.route p,.route .mut{color:#ead9d6}.route svg{width:100%;height:auto;margin-top:8px}
+button,.btn{font:700 .9rem 'DM Sans',sans-serif;border-radius:9px;border:1px solid #eadbd8;background:#fff;color:var(--red);padding:9px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:.18s}button:hover,.btn:hover{border-color:#d6b4ad;transform:translateY(-1px);box-shadow:0 5px 14px rgba(53,21,27,.07)}.pri{background:var(--red);color:#fff;border-color:var(--red)}.pri:hover{background:#872432;color:#fff}.gold{background:var(--gold);color:#35151b;border-color:var(--gold)}button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+select,input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);max-width:100%}input:focus,select:focus,textarea:focus{outline:2px solid #c99a3d55;border-color:var(--gold)}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}.opt{display:flex;gap:10px;width:100%;text-align:left;border-color:var(--line);color:var(--ink);font-weight:500;margin-top:9px;justify-content:flex-start}.opt b{color:var(--red)}.opt.sel{border-color:var(--gold);box-shadow:0 0 0 2px #c99a3d55}.opt.ok{border-color:var(--ok);background:#1e7f4f12;opacity:1}.opt.bad{border-color:var(--bad);background:#b3261e12;opacity:1}
+.bar{height:9px;background:var(--line);border-radius:8px;overflow:hidden;margin:5px 0 13px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#d46b65);border-radius:8px}.list>div{padding:12px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}.list>div:first-child{border:0}.tag{font-size:.78rem;font-weight:750;border:1px solid #ead7b5;background:#fffaf0;color:#8a641f;border-radius:20px;padding:3px 10px;white-space:nowrap}.heat{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}.heat i{aspect-ratio:1;border-radius:4px;background:var(--line)}.flip{min-height:200px;width:100%;font-size:1.2rem;text-align:center;border:2px solid var(--gold);color:var(--ink);background:var(--card);border-radius:14px}.timer{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.login{max-width:430px;margin:8vh auto;padding:28px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}.login h1{font-size:1.6rem;color:var(--red-dark)}.login input,form input,form select,form textarea{width:100%;font:inherit}form p{margin:12px 0}textarea{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px}body.fora aside{display:none}body.fora main#app{margin:0 auto;width:100%;max-width:520px;padding:6vh 18px}
+#toast{position:fixed;right:18px;bottom:18px;background:#35151b;color:#fff;border:1px solid var(--gold);padding:12px 16px;border-radius:10px;display:none;z-index:20;box-shadow:var(--shadow)}#abre,#fundo{display:none}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}main#app{padding:25px 20px 50px}}
+@media(max-width:720px){aside{width:270px;z-index:12;transform:translateX(-100%);visibility:hidden;transition:transform .22s,visibility .22s;box-shadow:15px 0 35px #1b0a0c33}body.menu aside{transform:none;visibility:visible}.brand{padding:18px}.brand svg{width:42px;height:42px}nav a{font-size:.92rem;padding:12px 13px}main#app{margin:0;width:100%;padding:76px 15px 35px}.head h1{font-size:1.48rem}.card{padding:15px}.stats{gap:10px}.num{font-size:1.48rem}.heat{gap:3px}table{font-size:.82rem}#toast{bottom:14px}#abre{display:flex;align-items:center;gap:10px;position:fixed;top:0;left:0;right:0;height:58px;z-index:10;background:#35151b;color:#fff;border:0;border-bottom:3px solid var(--gold);border-radius:0;font-size:1rem;padding:0 17px;box-shadow:0 3px 15px #35151b22}#fundo{display:none}body.menu #fundo{display:block;position:fixed;inset:0;background:#12060999;z-index:11}body.fora #abre{display:none}body.fora main#app{padding-top:6vh}}
+@media(max-width:390px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:12px}.num{font-size:1.3rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Navegação responsiva: desktop com sidebar fixa; celular com drawer + dock inferior */
+.nav-label{padding:18px 13px 5px;color:#caa9a1;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.nav-account{margin-top:auto;padding-top:18px}
+#mobilebar{display:none}
+#mobilebottom{display:none}
+@media(max-width:720px){
+  body:not(.fora) #mobilebar{display:flex;align-items:center;justify-content:space-between;position:fixed;inset:0 0 auto;height:58px;padding:0 15px;background:#35151b;color:#fff;border-bottom:3px solid #c99a3d;z-index:10;box-shadow:0 3px 15px #35151b22}
+  #mobilebar .brandmini{display:flex;align-items:center;gap:9px;font:800 1rem Manrope,sans-serif}
+  #mobilebar .mark{width:31px;height:31px;display:grid;place-items:center;border:1.5px solid #c99a3d;border-radius:50%;color:#f8efdc;font-size:.72rem;font-weight:900}
+  #mobilebar .brandmini small{display:block;color:#dfc39a;font:600 .62rem 'DM Sans',sans-serif;letter-spacing:1.3px;text-transform:uppercase}
+  #abre{display:flex;position:static;width:42px;height:40px;align-items:center;justify-content:center;padding:0;border:1px solid #80515a;border-radius:9px;background:#4a2028;color:#fff;font-size:1.25rem;box-shadow:none}
+  main#app{padding:76px 15px 105px}
+  aside{width:min(290px,84vw);z-index:12;transform:translateX(-105%);visibility:hidden;transition:transform .22s,visibility .22s;box-shadow:15px 0 35px #1b0a0c33;padding-bottom:90px}
+  body.menu aside{transform:translateX(0);visibility:visible}
+  body.menu #fundo{display:block;position:fixed;inset:0;background:#12060999;z-index:11}
+  #mobilebottom{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 0 0;height:68px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #eadbd8;box-shadow:0 -5px 22px #35151b12;z-index:9}
+  #mobilebottom:before{display:none}
+  #mobilebottom a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;color:#817477;text-decoration:none;font-size:.66rem;font-weight:700;border-radius:9px}
+  #mobilebottom a .navico{font-size:1.15rem;line-height:1.1}
+  #mobilebottom a[aria-current]{color:#a52d3b;background:#f8efdc}
+  #mobilebottom a[aria-current] .navico{color:#a52d3b}
+  body.fora #mobilebar,body.fora #mobilebottom{display:none}
+  body.fora main#app{padding-top:6vh;padding-bottom:35px}
+  #toast{bottom:82px}
+}
+@media(max-width:390px){#mobilebottom a{font-size:.61rem}#mobilebottom{height:66px}}
+
+</style>
+</head>
+<body class="fora">
+<div id="mobilebar"><div class="brandmini"><span class="mark" aria-hidden="true">MZ</span><span>Marco Zero<small>Concursos</small></span></div><button id="abre" aria-label="Abrir menu" aria-controls="nav" aria-expanded="false">☰</button></div><div id="fundo"></div><aside><div class="brand">
+    <svg width="46" height="46" viewBox="0 0 48 48" aria-label="Logo MZ"><circle cx="24" cy="24" r="22" fill="#5A2327" stroke="#C6A15B" stroke-width="2.5"/><path d="M24 2l3 7h-6zM24 46l-3-7h6zM2 24l7-3v6zM46 24l-7 3v-6z" fill="#C6A15B"/><text x="24" y="30" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="16" fill="#EBD59B">MZ</text></svg>
+    <div><b>Marco Zero</b><span>Concursos</span></div>
+  </div>
+  <nav id="nav"></nav></aside>
+<main id="app"><p>Carregando...</p></main>
+<nav id="mobilebottom" aria-label="Navegação principal no celular">
+<a href="#painel" data-route="painel"><span class="navico">⌂</span><span>Início</span></a>
+<a href="#questoes" data-route="questoes"><span class="navico">▤</span><span>Questões</span></a>
+<a href="#desempenho" data-route="desempenho"><span class="navico">▥</span><span>Desempenho</span></a>
+<a href="#pdfs" data-route="pdfs"><span class="navico">▧</span><span>Edital</span></a>
+<a href="#concursos" data-route="concursos"><span class="navico">⌕</span><span>Outros concursos</span></a>
+</nav><div id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://xahjjwmtjohtdoygyxhd.supabase.co';
+const SUPABASE_KEY='sb_publishable_YhRU7Byk1ApuaU5XM3kT4g_IBgb-Ekb'; // chave pública
+
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e.t);e.t=setTimeout(()=>e.style.display='none',3500)};
+const db=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+const dia=(d=new Date())=>new Date(d).toLocaleDateString('sv');
+const br=d=>d?d.split('-').reverse().join('/'):'a definir';
+const reais=v=>v==null?'a definir':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const head=(t,p,x='')=>`<div class="head"><div><h1>${t}</h1><p>${p}</p></div>${x}</div>`;
+let user=null,D={},F={m:'',s:'todas',banca:'',ano:'',id:null,sel:null,done:false},A={aba:'q',ed:null};
+
+// ---------- banco ----------
+async function ok(p){const {data,error}=await p;if(error){toast('Erro: '+error.message);throw error}return data}
+async function tudo(tabela,cols='*',ordem='id'){let r=[];for(let i=0;;i+=1000){let q=db.from(tabela).select(cols);for(const o of ordem.split(','))q=q.order(o);const d=await ok(q.range(i,i+999));r=r.concat(d);if(d.length<1000)return r}}
+async function carregar(){
+const [perfil,disc,q,conc,resp,notas,pdfs]=await Promise.all([ok(db.from('perfis').select('*').eq('id',user.id).maybeSingle()),tudo('disciplinas'),tudo('questoes'),tudo('concursos'),tudo('respostas'),tudo('anotacoes','*','questao_id'),tudo('pdfs')]);
+D={perfil:perfil||{nome:'Estudante',meta_diaria:20,admin:false},disc,q,conc,resp,notas,pdfs,links:{}};
+if(pdfs.length){const l=await ok(db.storage.from('pdfs').createSignedUrls(pdfs.map(p=>p.caminho),3600));l.forEach(x=>D.links[x.path]=x.signedUrl)}}
+
+// ---------- cálculos ----------
+const nomeDisc=id=>D.disc.find(d=>d.id===id)?.nome||'';
+const nota=id=>D.notas.find(n=>n.questao_id===id)||{questao_id:id,texto:'',favorita:false};
+const pct=a=>a.length?Math.round(a.filter(x=>x.acertou).length/a.length*100):0;
+const porDisc=id=>{const ids=new Set(D.q.filter(q=>q.disciplina_id===id).map(q=>q.id));return D.resp.filter(r=>ids.has(r.questao_id))};
+const erradas=()=>{const u={};D.resp.forEach(r=>u[r.questao_id]=r.acertou);return D.q.filter(q=>u[q.id]===false)};
+function sequencia(){const s=new Set(D.resp.map(r=>dia(r.respondida_em)));const d=new Date();if(!s.has(dia(d)))d.setDate(d.getDate()-1);let n=0;while(s.has(dia(d))){n++;d.setDate(d.getDate()-1)}return n}
+const stats=()=>`<div class="stats">${[['Questões resolvidas',D.resp.length],['Aproveitamento',pct(D.resp)+'%'],['Dias seguidos',sequencia()],['Hoje / meta',D.resp.filter(r=>dia(r.respondida_em)===dia()).length+' / '+D.perfil.meta_diaria]].map(a=>`<div class="card"><div class="num">${a[1]}</div><div class="mut">${a[0]}</div></div>`).join('')}</div>`;
+const barras=()=>D.disc.map(d=>{const a=porDisc(d.id);return`<div class="row between"><span>${esc(d.nome)}</span><b>${a.length?pct(a)+'%':'sem dados'}</b></div><div class="bar"><i style="width:${pct(a)}%"></i></div>`}).join('');
+const filtradas=()=>{const err=new Set(erradas().map(q=>q.id)),feitas=new Set(D.resp.map(r=>r.questao_id));return D.q.filter(q=>(!F.m||q.disciplina_id===+F.m)&&(!F.banca||q.banca===F.banca)&&(!F.ano||q.ano===+F.ano)&&(F.s==='todas'||(F.s==='erros'&&err.has(q.id))||(F.s==='fav'&&nota(q.id).favorita)||(F.s==='novas'&&(!feitas.has(q.id)||q.id===F.id))))};
+
+// ---------- telas ----------
+const V={
+painel:()=>{const alvo=D.conc.find(c=>c.id===D.perfil.concurso_alvo);const dias=alvo?.data_prova?Math.max(0,Math.ceil((new Date(alvo.data_prova)-new Date(dia()))/864e5)):null;
+return`<section class="route"><h1>Olá, ${esc(D.perfil.nome)}.</h1><p>${alvo?esc(alvo.cargo+', '+alvo.orgao)+(dias!=null?`. Faltam ${dias} dias.`:''):'Escolha um concurso alvo no catálogo.'}</p><a class="btn gold" href="#questoes">Resolver questões</a></section>${stats()}<div class="grid"><div class="card"><h2>Por disciplina</h2>${barras()}</div><div class="card"><h2>Para revisar</h2><p>${erradas().length} questões que você errou.</p><button class="pri" data-a="erros">Treinar meus erros</button></div></div>`},
+questoes:()=>{const l=filtradas();const q=l.find(x=>x.id===F.id)||l[0];F.id=q?.id??null;
+const filtros=`<div class="row" style="margin-bottom:14px"><select data-f="m" aria-label="Disciplina"><option value="">Todas as disciplinas</option>${D.disc.map(d=>`<option value="${d.id}" ${+F.m===d.id?'selected':''}>${esc(d.nome)}</option>`).join('')}</select><select data-f="s" aria-label="Situação">${[['todas','Todas'],['novas','Não resolvidas'],['erros','Meus erros'],['fav','Favoritas']].map(o=>`<option value="${o[0]}" ${F.s===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>${[['banca','Todas as bancas'],['ano','Todos os anos']].map(([k,r])=>`<select data-f="${k}" aria-label="${r}"><option value="">${r}</option>${[...new Set(D.q.map(q=>q[k]).filter(Boolean))].sort().map(v=>`<option value="${esc(v)}" ${String(F[k])===String(v)?'selected':''}>${esc(v)}</option>`).join('')}</select>`).join('')}</div>`;
+if(!q)return head('Questões','0 no filtro')+filtros+'<div class="card">Nenhuma questão com esse filtro.</div>';
+const n=nota(q.id);
+return head('Questões',l.length+' no filtro')+filtros+`<div class="card"><div class="row between"><span class="tag">${esc(nomeDisc(q.disciplina_id))}: ${esc(q.topico)}</span><button data-a="fav">${n.favorita?'★ Favorita':'☆ Favoritar'}</button></div>${q.banca?`<p class="mut">${esc(q.banca)} ${esc(q.ano)}</p>`:''}<p style="white-space:pre-line"><b>${esc(q.enunciado)}</b></p>${q.alternativas.map((o,i)=>`<button class="opt ${F.done?(i===q.correta?'ok':i===F.sel?'bad':''):i===F.sel?'sel':''}" data-a="sel" data-i="${i}" ${F.done?'disabled':''}><b>${'ABCDE'[i]}</b><span>${esc(o)}</span></button>`).join('')}${F.done?`<p><b>${F.sel===q.correta?'Você acertou.':'Você errou. Correta: '+'ABCDE'[q.correta]+'.'}</b> ${esc(q.explicacao)}</p>`:''}<div class="row" style="margin-top:14px"><button class="pri" data-a="resp" ${F.done||F.sel===null?'disabled':''}>Responder</button><button data-a="prox">Próxima</button></div><details style="margin-top:12px"><summary>Minhas anotações</summary><textarea id="anot" rows="3" style="width:100%">${esc(n.texto)}</textarea><button data-a="anot">Salvar anotação</button></details></div>`},
+pdfs:()=>head('Edital','Editais e materiais de estudo por disciplina.')+(D.pdfs.length?`<div class="grid">${D.disc.filter(d=>D.pdfs.some(p=>p.disciplina_id===d.id)).map(d=>`<div class="card"><h2>${esc(d.nome)}</h2><div class="list">${D.pdfs.filter(p=>p.disciplina_id===d.id).map(p=>`<div><span>${esc(p.titulo)}</span><a class="btn" target="_blank" rel="noopener" href="${esc(D.links[p.caminho])}">Abrir</a></div>`).join('')}</div></div>`).join('')}</div>`:'<div class="card">Ainda não há PDFs. Envie o primeiro pelo Admin.</div>'),
+desempenho:()=>{const dias=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);const a=D.resp.filter(r=>dia(r.respondida_em)===dia(d));return[dia(d),a]}).filter(x=>x[1].length);
+return head('Desempenho','Seus resultados reais.')+stats()+`<div class="grid"><div class="card"><h2>Últimos 14 dias</h2>${dias.length?dias.map(([d,a])=>`<div class="row between"><span>${br(d)} (${a.length} questões)</span><b>${pct(a)}%</b></div><div class="bar"><i style="width:${pct(a)}%"></i></div>`).join(''):'<p class="mut">Responda questões para ver sua evolução.</p>'}</div><div class="card"><h2>Por disciplina</h2>${barras()}</div></div>`},
+concursos:()=>head('Concursos','Catálogo.')+`<div class="grid">${D.conc.map(c=>`<div class="card"><span class="tag">${esc(c.situacao)}</span> ${c.exemplo?'<span class="tag">Fictício</span>':''}<h2 style="margin-top:8px">${esc(c.cargo)}</h2><p>${esc(c.orgao)}<br>${esc(c.escolaridade)}, ${esc(c.vagas)} vagas<br><b>${reais(c.salario)}</b>, prova: ${br(c.data_prova)}<br>${esc(c.area)}, ${esc(c.uf)}</p><button class="${D.perfil.concurso_alvo===c.id?'gold':'pri'}" data-a="alvo" data-i="${c.id}">${D.perfil.concurso_alvo===c.id?'✔ Meu alvo':'Definir como alvo'}</button></div>`).join('')}</div>`,
+perfil:()=>head('Meu perfil',esc(user.email))+`<div class="card"><p><label>Nome<br><input id="nome" maxlength="40" value="${esc(D.perfil.nome)}"></label></p><p><label>Meta diária<br><input id="meta" type="number" min="1" max="500" value="${D.perfil.meta_diaria}"></label></p><div class="row"><button class="pri" data-a="perfil">Salvar</button><button data-a="sair">Sair</button></div></div>`,
+admin:()=>{if(!D.perfil.admin)return head('Admin','Acesso restrito ao administrador.');
+if(A.aba==='imp')return head('Admin','Importar várias questões de uma vez.')+abas()+`<div class="card"><p>Use uma planilha com estas colunas e salve como CSV:</p><p><b>${COLS.join(', ')}</b></p><p>Em "correta", use a letra de A a E. A coluna E pode ficar vazia.</p><button data-a="modelo">Baixar modelo</button><form id="imp" style="margin-top:14px"><p><label>Arquivo CSV<br><input name="arquivo" type="file" accept=".csv,text/csv" required></label></p><button class="pri">Importar</button></form></div>`;
+const e=A.ed, T={q:'questoes',conc:'concursos',pdf:'pdfs'}[A.aba], x=e!=null?D[{q:'q',conc:'conc',pdf:'pdfs'}[A.aba]].find(r=>r.id===e):null;
+const inp=(n,r,v='',tipo='text',req=true)=>`<p><label>${r}<br><input name="${n}" type="${tipo}" value="${esc(v)}" ${req?'required':''}></label></p>`;
+const discSel=v=>`<p><label>Disciplina<br><select name="disc">${D.disc.map(d=>`<option value="${d.id}" ${v===d.id?'selected':''}>${esc(d.nome)}</option>`).join('')}</select></label></p>`;
+let f='',titulo=()=>'';
+if(A.aba==='q'){const o=x?.alternativas||[];f=discSel(x?.disciplina_id)+inp('nova','Ou crie uma disciplina nova','','text',false)+inp('topico','Tópico',x?.topico)+`<p><label>Enunciado<br><textarea name="enunciado" rows="4" required>${esc(x?.enunciado)}</textarea></label></p>`+[0,1,2,3,4].map(i=>inp('o'+i,'Alternativa '+'ABCDE'[i]+(i===4?' (opcional)':''),o[i],'text',i<4)).join('')+`<p><label>Correta<br><select name="correta">${[0,1,2,3,4].map(i=>`<option value="${i}" ${x?.correta===i?'selected':''}>${'ABCDE'[i]}</option>`).join('')}</select></label></p>`+inp('explicacao','Explicação',x?.explicacao,'text',false)+inp('banca','Banca',x?.banca,'text',false)+inp('ano','Ano',x?.ano,'number',false);titulo=r=>r.enunciado}
+if(A.aba==='conc'){f=inp('orgao','Órgão',x?.orgao)+inp('cargo','Cargo',x?.cargo)+inp('escolaridade','Escolaridade',x?.escolaridade)+inp('vagas','Vagas',x?.vagas,'number',false)+inp('salario','Remuneração',x?.salario,'number',false)+inp('data_prova','Data da prova',x?.data_prova,'date',false)+inp('situacao','Situação',x?.situacao)+inp('area','Área',x?.area)+inp('uf','Estado',x?.uf)+inp('fonte_url','Link do edital',x?.fonte_url,'url',false);titulo=r=>r.cargo+', '+r.orgao}
+if(A.aba==='pdf'){f=discSel(x?.disciplina_id)+inp('titulo','Título',x?.titulo)+(x?'':'<p><label>Arquivo PDF<br><input name="arquivo" type="file" accept="application/pdf" required></label></p>');titulo=r=>r.titulo}
+const lista=D[{q:'q',conc:'conc',pdf:'pdfs'}[A.aba]].slice().reverse();
+return head('Admin','As alterações valem para todos os alunos.')+abas()+`<div class="grid"><form class="card" id="adm" data-t="${T}"><h2>${x?'Editar':'Cadastrar'}</h2>${f}<div class="row"><button class="pri">Salvar</button>${x?'<button type="button" data-a="cancel">Cancelar</button>':''}</div></form><div class="card"><h2>${lista.length} cadastrados</h2><div class="list">${lista.map(r=>`<div><span>${esc(titulo(r))}</span><span class="row"><button data-a="ed" data-i="${r.id}">Editar</button><button data-a="del" data-i="${r.id}">Excluir</button></span></div>`).join('')}</div></div></div>`}};
+
+const COLS=['disciplina','topico','banca','ano','enunciado','A','B','C','D','E','correta','explicacao'];
+const abas=()=>`<div class="row" style="margin-bottom:14px">${[['q','Questões'],['pdf','PDFs'],['conc','Concursos'],['imp','Importar']].map(a=>`<button class="${A.aba===a[0]?'pri':''}" data-a="aba" data-i="${a[0]}">${a[1]}</button>`).join('')}</div>`;
+function lerCSV(t){t=t.replace(/^\uFEFF/,'');const sep=t.split('\n')[0].includes(';')?';':',';const L=[];let l=[],c='',asp=false;
+for(let i=0;i<t.length;i++){const x=t[i];if(asp){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else asp=false}else c+=x}else if(x==='"'&&!c)asp=true;else if(x===sep){l.push(c);c=''}else if(x==='\n'){l.push(c);L.push(l);l=[];c=''}else if(x!=='\r')c+=x}
+if(c||l.length){l.push(c);L.push(l)}return L.filter(l=>l.some(v=>v.trim()))}
+async function importar(file){const buf=await file.arrayBuffer();let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('windows-1252').decode(buf)}
+const [cab,...linhas]=lerCSV(t);const idx=COLS.map(c=>(cab||[]).findIndex(h=>h.trim().toLowerCase()===c.toLowerCase()));
+if(idx.includes(-1)){toast('Faltam colunas: '+COLS.filter((c,i)=>idx[i]<0).join(', '));return}
+const rows=[];for(const [n,l] of linhas.entries()){const v=Object.fromEntries(COLS.map((c,i)=>[c,(l[idx[i]]||'').trim()]));const alt=['A','B','C','D','E'].map(k=>v[k]);while(alt.length&&!alt.at(-1))alt.pop();const cor='ABCDE'.indexOf(v.correta.toUpperCase());
+if(!v.disciplina||!v.enunciado||alt.length<2||alt.some(a=>!a)||v.correta.length!==1||cor<0||cor>=alt.length||(v.ano&&!/^\d{4}$/.test(v.ano))){toast(`Linha ${n+2} incompleta ou inválida. Nada foi importado.`);return}
+rows.push({v,alt,cor})}
+if(!rows.length){toast('O arquivo não tem questões');return}
+const ids={};for(const {v} of rows){const k=v.disciplina.toLowerCase();if(ids[k])continue;let d=D.disc.find(d=>d.nome.toLowerCase()===k);if(!d){d=await ok(db.from('disciplinas').insert({nome:v.disciplina}).select().single());D.disc.push(d)}ids[k]=d.id}
+const chave=s=>s.replace(/\s+/g,' ').trim().toLowerCase(),ja=new Set(D.q.map(q=>chave(q.enunciado+q.alternativas.join('|'))));
+const novas=rows.filter(r=>{const k=chave(r.v.enunciado+r.alt.join('|'));if(ja.has(k))return false;ja.add(k);return true}).map(({v,alt,cor})=>({disciplina_id:ids[v.disciplina.toLowerCase()],topico:v.topico||'Geral',banca:v.banca||null,ano:v.ano?+v.ano:null,enunciado:v.enunciado,alternativas:alt,correta:cor,explicacao:v.explicacao||null}));
+if(novas.length)await ok(db.from('questoes').insert(novas));await carregar();render();toast(`${novas.length} questões importadas, ${rows.length-novas.length} repetidas ignoradas`)}
+const NAV={painel:'Início / Painel',questoes:'Questões',desempenho:'Desempenho',pdfs:'Edital',concursos:'Catálogo de concursos',perfil:'Meu perfil',admin:'Administração'};
+function render(){document.body.classList.toggle('fora',!user);
+if(!user){app.innerHTML=`<div class="login"><h1>Marco Zero Concursos</h1><form id="login" class="card" style="margin-top:14px"><p><label>E-mail<br><input name="email" type="email" autocomplete="username" required></label></p><p><label>Senha<br><input name="password" type="password" autocomplete="current-password" required></label></p><button class="pri">Entrar</button></form></div>`;return}
+const h=location.hash.slice(1),aliases={inicio:'painel',edital:'pdfs',outros:'concursos'},p=aliases[h]||(NAV[h]?h:'painel');
+const links=Object.keys(NAV).filter(k=>k!=='admin'||D.perfil.admin);
+$('#nav').innerHTML=`<div class="nav-label">Estudos</div>`+links.filter(k=>['painel','questoes','desempenho','pdfs'].includes(k)).map(k=>`<a href="#${k}" ${k===p?'aria-current="page"':''}>${NAV[k]}</a>`).join('')+`<div class="nav-label">Concursos</div>`+links.filter(k=>k==='concursos').map(k=>`<a href="#${k}" ${k===p?'aria-current="page"':''}>${NAV[k]}</a>`).join('')+`<div class="nav-label">Minha conta</div>`+links.filter(k=>['perfil','admin'].includes(k)).map(k=>`<a href="#${k}" ${k===p?'aria-current="page"':''}>${NAV[k]}</a>`).join('');
+document.querySelectorAll('#mobilebottom a').forEach(a=>{const active=a.dataset.route===p;a.toggleAttribute('aria-current',active);if(active)a.setAttribute('aria-current','page')});
+app.innerHTML=V[p]()}
+
+
+// ---------- ações ----------
+const limpa=()=>{F.sel=null;F.done=false};
+document.addEventListener('click',async ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,i=b.dataset.i,q=D.q?.find(x=>x.id===F.id);
+try{
+if(a==='sel')F.sel=+i;
+if(a==='resp'){b.disabled=true;const r=await ok(db.from('respostas').insert({questao_id:q.id,marcada:F.sel}).select().single());D.resp.push(r);F.done=true}
+if(a==='prox'){const l=filtradas(),n=l.findIndex(x=>x.id===F.id);F.id=l[(n+1)%l.length]?.id;limpa()}
+if(a==='fav'||a==='anot'){const n={...nota(q.id),usuario_id:user.id};if(a==='fav')n.favorita=!n.favorita;else n.texto=$('#anot').value;await ok(db.from('anotacoes').upsert(n,{onConflict:'usuario_id,questao_id'}));D.notas=D.notas.filter(x=>x.questao_id!==q.id).concat(n);if(a==='anot'){toast('Anotação salva');return}}
+if(a==='erros'){F={m:'',s:'erros',banca:'',ano:'',id:null,sel:null,done:false};location.hash='questoes';return}
+if(a==='alvo'){await ok(db.from('perfis').update({concurso_alvo:+i}).eq('id',user.id));D.perfil.concurso_alvo=+i}
+if(a==='perfil'){const v={nome:$('#nome').value.trim()||'Estudante',meta_diaria:Math.min(500,Math.max(1,+$('#meta').value||20))};await ok(db.from('perfis').update(v).eq('id',user.id));Object.assign(D.perfil,v);toast('Perfil salvo')}
+if(a==='sair'){await db.auth.signOut();user=null;D={}}
+if(a==='aba')A={aba:i,ed:null};
+if(a==='modelo'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob(['\uFEFF'+COLS.join(';')+'\nPortuguês;Ortografia;Autoral;2026;Qual a grafia correta?;Exceção;Excessão;Esceção;Exceçao;;A;A grafia correta é Exceção.'],{type:'text/csv'}));l.download='modelo-questoes.csv';l.click();return}
+if(a==='ed'){A.ed=+i;render();scrollTo(0,0);return}
+if(a==='cancel')A.ed=null;
+if(a==='del'){if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Confirmar';return}
+const t=$('#adm').dataset.t;if(t==='pdfs'){const p=D.pdfs.find(x=>x.id===+i);await ok(db.storage.from('pdfs').remove([p.caminho]))}
+await ok(db.from(t).delete().eq('id',+i));A.ed=null;await carregar();toast('Excluído')}
+const y=scrollY;render();scrollTo(0,y)}catch(e){console.error(e);b.disabled=false}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.f){F[t.dataset.f]=t.value;F.id=null;limpa();render()}});
+document.addEventListener('submit',async ev=>{ev.preventDefault();const form=ev.target,fd=new FormData(form),btn=form.querySelector('button');btn.disabled=true;
+try{
+if(form.id==='login'){const {data,error}=await db.auth.signInWithPassword({email:fd.get('email').trim(),password:fd.get('password')});if(error){toast('Não foi possível entrar: confira e-mail e senha');return}await entrar(data.user);return}
+if(form.id==='imp'){await importar(fd.get('arquivo'));return}
+const t=form.dataset.t,v={};fd.forEach((x,k)=>v[k]=typeof x==='string'?x.trim():x);
+let row;
+if(t==='questoes'){let disc=+v.disc;if(v.nova){disc=D.disc.find(d=>d.nome.toLowerCase()===v.nova.toLowerCase())?.id??(await ok(db.from('disciplinas').insert({nome:v.nova}).select().single())).id}
+const alt=[v.o0,v.o1,v.o2,v.o3,v.o4].filter(Boolean);if(+v.correta>=alt.length){toast('A alternativa correta está vazia');return}
+row={disciplina_id:disc,topico:v.topico,enunciado:v.enunciado,alternativas:alt,correta:+v.correta,explicacao:v.explicacao||null,banca:v.banca||null,ano:v.ano?+v.ano:null}}
+if(t==='concursos'){row={...v,vagas:v.vagas?+v.vagas:null,salario:v.salario?+v.salario:null,data_prova:v.data_prova||null,fonte_url:v.fonte_url||null}}
+if(t==='pdfs'){row={disciplina_id:+v.disc,titulo:v.titulo};if(A.ed==null){const f=v.arquivo;if(f.type!=='application/pdf'){toast('Escolha um arquivo PDF');return}row.caminho=crypto.randomUUID()+'.pdf';await ok(db.storage.from('pdfs').upload(row.caminho,f,{contentType:'application/pdf'}))}}
+await ok(A.ed==null?db.from(t).insert(row):db.from(t).update(row).eq('id',A.ed));A.ed=null;await carregar();render();scrollTo(0,0);toast('Salvo')
+}catch(e){console.error(e)}finally{btn.disabled=false}});
+document.addEventListener('click',ev=>{if(ev.target.closest('#abre')){document.body.classList.add('menu');$('#abre').setAttribute('aria-expanded','true')}else if(ev.target.closest('#fundo,aside nav a,#mobilebottom a')){document.body.classList.remove('menu');$('#abre').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){document.body.classList.remove('menu');$('#abre').setAttribute('aria-expanded','false')}});
+addEventListener('hashchange',()=>{document.body.classList.remove('menu');if(user){limpa();render();scrollTo(0,0)}});
+async function entrar(u){user=u;try{await carregar();render()}catch(e){user=null;render();toast('Erro ao carregar: '+e.message)}}
+(async()=>{if(!db){app.textContent='Sem conexão. Recarregue a página.';return}const {data}=await db.auth.getSession();if(data.session)await entrar(data.session.user);else render()})();
+</script>
+</body></html>
